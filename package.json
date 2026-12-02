@@ -16,12 +16,12 @@
     "storefront:dev": "turbo dev --filter=@dtc/storefront"
   },
   "pnpm": {
-    "overrides": {
-      "@types/react": "^19.3.0",
-      "@types/react-dom": "^19.3.0",
-      "tsconfig-paths": "^4.2.0"
-    }
-  },
+  "overrides": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "tsconfig-paths": "^4.2.0"
+  }
+},
   "devDependencies": {
     "@medusajs/eslint-plugin": "2.23.0",
     "eslint": "^9.39.4",

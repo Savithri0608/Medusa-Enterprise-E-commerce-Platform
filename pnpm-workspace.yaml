@@ -2,6 +2,9 @@ packages:
   - "apps/**"
   - "!apps/backend/.medusa/**"
 
+injectWorkspacePackages: true
+forceLegacyDeploy: true
+
 # pnpm 11+
 allowBuilds:
   "@medusajs/telemetry": true
