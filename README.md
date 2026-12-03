@@ -1,188 +1,319 @@
-<p align="center">
-  <a href="https://www.medusajs.com">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/59018053/229103275-b5e482bb-4601-46e6-8142-244f531cebdb.svg">
-    <source media="(prefers-color-scheme: light)" srcset="https://user-images.githubusercontent.com/59018053/229103726-e5b529a3-9b3f-4970-8a1f-c6af37f087bf.svg">
-    <img alt="Medusa logo" src="https://user-images.githubusercontent.com/59018053/229103726-e5b529a3-9b3f-4970-8a1f-c6af37f087bf.svg">
-    </picture>
-  </a>
-</p>
-<h1 align="center">
-  Medusa DTC Starter
-</h1>
+# Medusa Enterprise E-commerce Platform
 
-<h4 align="center">
-  <a href="https://docs.medusajs.com">Documentation</a> |
-  <a href="https://www.medusajs.com">Website</a>
-</h4>
+A containerized, DevOps-focused e-commerce platform built using **Medusa.js, Next.js, Docker, PostgreSQL, and Redis**.
 
-<p align="center">
-  Building blocks for digital commerce
-</p>
-<p align="center">
-  <a href="https://github.com/medusajs/medusa/blob/develop/LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="Medusa is released under the MIT license." />
-  </a>
-  <a href="https://circleci.com/gh/medusajs/medusa">
-    <img src="https://circleci.com/gh/medusajs/medusa.svg?style=shield" alt="Current CircleCI build status." />
-  </a>
-  <a href="https://github.com/medusajs/medusa/blob/develop/CONTRIBUTING.md">
-    <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat" alt="PRs welcome!" />
-  </a>
-    <a href="https://www.producthunt.com/posts/medusa"><img src="https://img.shields.io/badge/Product%20Hunt-%231%20Product%20of%20the%20Day-%23DA552E" alt="Product Hunt"></a>
-  <a href="https://discord.gg/xpCwq3Kfn8">
-    <img src="https://img.shields.io/badge/chat-on%20discord-7289DA.svg" alt="Discord Chat" />
-  </a>
-  <a href="https://twitter.com/intent/follow?screen_name=medusajs">
-    <img src="https://img.shields.io/twitter/follow/medusajs.svg?label=Follow%20@medusajs" alt="Follow @medusajs" />
-  </a>
-</p>
+This project extends the Medusa DTC Starter with containerized application deployment, optimized Docker images, and a structured environment configuration approach.
 
-# Medusa DTC Starter
+The objective is to build a production-oriented e-commerce platform while implementing practical DevOps engineering practices.
 
-A production-ready monorepo starter for direct-to-consumer ecommerce stores powered by Medusa and Next.js. Includes a fully featured storefront with product browsing, cart, checkout, customer accounts, and order management.
+---
 
-## Features
+## Architecture
 
-- All of [Medusa's commerce features](https://docs.medusajs.com/resources/commerce-modules)
-- Multi-region support with automatic country detection
-- Product catalog with variant selection
-- Cart with promotion codes
-- Multi-step checkout with shipping and payment
-- Customer accounts with order history and address management
-- Order transfer between accounts
-
-## Getting Started
-
-### Deploy with Medusa Cloud
-
-The fastest way to get started is deploying with [Medusa Cloud](https://cloud.medusajs.com):
-
-1. [Create a Medusa Cloud account](https://cloud.medusajs.com)
-2. Deploy this starter directly from your dashboard
-
-### Local Installation
-
-> **Prerequisites:**
->
-> - [Node.js](https://nodejs.org/) v22.22+
-> - [PostgreSQL](https://www.postgresql.org/) v15+
-> - [pnpm](https://pnpm.io/) v10+
-
-1. Clone the repository and install dependencies:
-
-```bash
-git clone https://github.com/medusajs/dtc-starter.git
-cd dtc-starter
-pnpm install
+```text
+                   CLIENT
+                     |
+                     v
+             Next.js Storefront
+                 Port 8000
+                     |
+                     v
+              Medusa Backend
+                 Port 9000
+                     |
+             Docker Network
+                     |
+              +------+------+
+              |             |
+              v             v
+          PostgreSQL      Redis
+            5432           6379
 ```
 
-2. Set up environment variables for the backend:
+All application containers communicate through a dedicated Docker bridge network.
 
-```bash
-cp apps/backend/.env.template apps/backend/.env
-```
+## Technology Stack
 
-3. Set the database URL in `apps/backend/.env`:
+| Category | Technology |
+|---|---|
+| E-commerce Backend | Medusa.js 2.23 |
+| Frontend | Next.js 16 |
+| Runtime | Node.js 22 |
+| Package Manager | PNPM 10 |
+| Containerization | Docker |
+| Database | PostgreSQL 16 |
+| Caching | Redis 7 |
+| Frontend Build | Next.js Standalone |
+| Container Network | Docker Bridge Network |
 
-```bash
-# Replace with actual database URL, make sure the database exists.
-DATABASE_URL=postgres://postgres:@localhost:5432/medusa-dtc-starter
-```
+## Project Features
 
-4. Run migrations (this also seeds initial store data):
+### E-commerce functionality
 
-```bash
-cd apps/backend
-pnpm medusa db:migrate
-```
+- Product catalog and variant selection
+- Multi-region support
+- Shopping cart and promotion codes
+- Multi-step checkout
+- Payment integration
+- Customer accounts
+- Order management
 
-5. Add admin user:
+### DevOps implementation
 
-```bash
-cd apps/backend
-pnpm medusa user -e admin@test.com -p supersecret
-```
-
-6. Start Medusa backend:
-
-```bash
-cd apps/backend
-pnpm dev
-```
-
-7. Open the admin dashboard at `localhost:9000/app` and log in. Retrieve your publishable API key at Settings > Publishable API key.
-
-8. Set up environment variables for the storefront:
-
-```bash
-cp apps/storefront/.env.template apps/storefront/.env.local
-```
-
-9. Update `apps/storefront/.env.local` with your Medusa publishable API key:
-
-```bash
-NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=pk_6c3...
-```
-
-10. Start the storefront:
-
-```bash
-cd apps/storefront
-pnpm dev
-```
-
-The storefront runs on `http://localhost:8000`.
-
-You can also start both the backend and storefront from the root:
-
-```bash
-pnpm dev
-```
+- Dockerized backend and storefront
+- Multi-stage Docker builds
+- Optimized production images
+- Next.js standalone deployment
+- Dedicated Docker bridge network
+- PostgreSQL and Redis containerization
+- Externalized runtime environment configuration
+- Persistent PostgreSQL data using Docker volumes
 
 ## Project Structure
 
 ```text
-apps/
-├── backend/      # Medusa application: API routes, workflows, modules, admin extensions
-└── storefront/   # Next.js storefront (optional)
+Medusa-Enterprise-E-commerce-Platform/
+│
+├── apps/
+│   ├── backend/
+│   │   ├── src/
+│   │   ├── medusa-config.ts
+│   │   └── package.json
+│   │
+│   └── storefront/
+│       ├── src/
+│       ├── public/
+│       ├── next.config.js
+│       └── package.json
+│
+├── Dockerfile.backend
+├── Dockerfile.storefront
+├── .dockerignore
+├── .gitignore
+├── package.json
+├── pnpm-lock.yaml
+├── pnpm-workspace.yaml
+└── README.md
 ```
 
-## Building with AI Agents
+## Docker Implementation
 
-This repo is set up for AI coding agents such as Claude Code, Cursor, and Codex:
+The application is containerized into four services:
 
-- [`AGENTS.md`](./AGENTS.md) holds the project's commands, conventions, and off-limits paths. `CLAUDE.md` points to it.
-- Installed `@medusajs/*` packages ship their own `AGENTS.md` in `node_modules`, documenting the API of the exact version you have installed.
-- Install the [Medusa agent skills](https://docs.medusajs.com/learn/introduction/build-with-llms-ai/agentic-skills) and [MCP server](https://docs.medusajs.com/learn/introduction/build-with-llms-ai/mcp-server) for documentation-backed answers:
+| Container | Image | Port |
+|---|---|---|
+| Backend | medusa-backend | 9000 |
+| Storefront | medusa-storefront | 8000 |
+| PostgreSQL | postgres:16 | 5432 |
+| Redis | redis:7 | 6379 |
 
-```bash
-claude mcp add --transport http medusa https://docs.medusajs.com/mcp
+### 1. Docker Network
+
+A dedicated bridge network enables communication between containers using their container names.
+
+```powershell
+docker network create medusa-network
 ```
 
-- If you deploy on [Medusa Cloud](https://cloud.medusajs.com), add the Medusa Cloud MCP server so your agent can inspect deployments, build and runtime logs, environment variables, and your store's data. It authenticates with your Medusa Cloud account:
+### 2. PostgreSQL
 
-```bash
-claude mcp add --transport http medusa-cloud https://cloud.medusajs.com/mcp
+PostgreSQL runs in a separate container with persistent storage.
+
+```powershell
+docker run -d `
+  --name postgres `
+  --network medusa-network `
+  -p 5432:5432 `
+  -v medusa-postgres-data:/var/lib/postgresql/data `
+  --env-file backend.runtime.env `
+  postgres:16
 ```
 
-## Configuration
+Configure the database credentials in the backend environment file. Do not commit credentials to Git.
 
-The storefront is configured via environment variables in `apps/storefront/.env.local`:
+### 3. Redis
 
-| Variable | Description | Default |
-|----------|-------------|---------|
-| `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` | Publishable API key from your Medusa backend | — |
-| `NEXT_PUBLIC_MEDUSA_BACKEND_URL` | URL of your Medusa backend | `http://localhost:9000` |
-| `NEXT_PUBLIC_DEFAULT_REGION` | Default region country code | `dk` |
-| `NEXT_PUBLIC_BASE_URL` | Base URL of the storefront | `https://localhost:8000` |
-| `NEXT_PUBLIC_STRIPE_KEY` | Stripe publishable key (optional) | — |
-| `NEXT_PUBLIC_ADYEN_CLIENT_KEY` | Adyen client key (optional), when the Adyen payment provider is registered in the backend | — |
-| `NEXT_PUBLIC_ADYEN_ENVIRONMENT` | Adyen environment, `test` or `live` (optional) | `test` |
+```powershell
+docker run -d `
+  --name redis `
+  --network medusa-network `
+  -p 6379:6379 `
+  redis:7
+```
 
-## Resources
+### 4. Backend Docker Image
 
-- [Medusa Documentation](https://docs.medusajs.com)
-- [Medusa Cloud](https://cloud.medusajs.com)
-- [Build with AI agents](https://docs.medusajs.com/learn/introduction/build-with-llms-ai)
-- [Medusa docs for LLMs (`llms.txt`)](https://docs.medusajs.com/llms.txt)
+Build the backend image:
+
+```powershell
+docker build -f Dockerfile.backend -t medusa-backend:2.3 .
+```
+
+Start the backend with its runtime configuration:
+
+```powershell
+docker run -d `
+  --name medusa-backend `
+  --network medusa-network `
+  -p 9000:9000 `
+  --env-file backend.runtime.env `
+  medusa-backend:2.3
+```
+
+### 5. Storefront Docker Image
+
+The storefront uses a multi-stage Docker build.
+
+The build process separates dependency installation, application compilation, and production deployment.
+
+Build the image:
+
+```powershell
+docker build -f Dockerfile.storefront -t medusa-storefront:1.4 .
+```
+
+Run the storefront:
+
+```powershell
+docker run -d `
+  --name medusa-storefront `
+  --network medusa-network `
+  -p 8000:8000 `
+  --env-file storefront.runtime.env `
+  medusa-storefront:1.4
+```
+
+The runtime environment file contains the internal backend URL:
+
+```env
+NODE_ENV=production
+PORT=8000
+HOSTNAME=0.0.0.0
+MEDUSA_BACKEND_INTERNAL_URL=http://medusa-backend:9000
+```
+
+Public Next.js configuration, including the publishable API key, is supplied during the storefront build.
+
+**Important:** Keep environment files containing credentials out of version control.
+
+## Docker Image Optimization
+
+One of the major improvements in this project was reducing the Next.js storefront image size through multi-stage builds and Next.js standalone output.
+
+| Metric | Before | After |
+|---|---:|---:|
+| Storefront image | 1.12 GB | 233 MB |
+| Approximate reduction | | 79% |
+
+The optimization involved:
+
+- Separating dependencies, build, and production stages.
+- Enabling Next.js standalone output.
+- Copying only the required standalone runtime files.
+- Excluding unnecessary development and build-time files from the production image.
+
+This reduces image size and avoids shipping the complete development environment.
+
+## Environment Configuration
+
+The project uses separate environment configuration for backend and storefront services.
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | PostgreSQL connection |
+| `REDIS_URL` | Redis connection |
+| `NEXT_PUBLIC_MEDUSA_BACKEND_URL` | Browser-facing Medusa backend URL |
+| `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` | Storefront publishable API key |
+| `MEDUSA_BACKEND_INTERNAL_URL` | Internal Docker backend URL |
+| `NEXT_PUBLIC_DEFAULT_REGION` | Default storefront region |
+
+Environment files should remain local and must not be committed to the repository.
+
+## Running the Application
+
+Check running containers:
+
+```powershell
+docker ps
+```
+
+Check backend logs:
+
+```powershell
+docker logs medusa-backend
+```
+
+Check storefront logs:
+
+```powershell
+docker logs medusa-storefront
+```
+
+Check PostgreSQL logs:
+
+```powershell
+docker logs postgres
+```
+
+Check Redis logs:
+
+```powershell
+docker logs redis
+```
+
+### Application URLs
+
+| Service | URL |
+|---|---|
+| Storefront | http://localhost:8000 |
+| Medusa Backend | http://localhost:9000 |
+| Medusa Admin | http://localhost:9000/app |
+| Backend Health | http://localhost:9000/health |
+
+---
+
+## Current Implementation Status
+
+- [x] Medusa backend containerization
+- [x] PostgreSQL containerization
+- [x] Redis containerization
+- [x] Dedicated Docker network
+- [x] Storefront containerization
+- [x] Multi-stage Docker builds
+- [x] Next.js standalone deployment
+- [x] Storefront image optimization
+- [x] Runtime environment configuration
+- [x] Storefront-to-backend container communication
+
+## Planned Improvements
+
+The following are future implementation goals, not completed features:
+
+- [ ] Docker Compose orchestration
+- [ ] Terraform infrastructure as code
+- [ ] AWS deployment
+- [ ] GitHub Actions CI/CD pipeline
+- [ ] Container image vulnerability scanning
+- [ ] Monitoring with Prometheus and Grafana
+- [ ] Centralized logging
+
+## Learning Objectives
+
+This project demonstrates practical experience with:
+
+- Docker multi-stage builds
+- Container networking
+- Application containerization
+- Environment and configuration management
+- Database persistence
+- Production-oriented application packaging
+- Image size optimization
+- Troubleshooting distributed containerized applications
+
+---
+
+**Note:** This project is a work in progress. Infrastructure automation, CI/CD, monitoring, and cloud deployment are planned for subsequent development stages.
+
+## License
+
+This project is based on the [Medusa DTC Starter](https://github.com/medusajs/dtc-starter). Refer to the original repository and its license for upstream licensing information.
