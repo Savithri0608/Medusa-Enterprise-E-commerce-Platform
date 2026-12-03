@@ -1,0 +1,16 @@
+**/node_modules
+**/.next
+**/.git
+**/.venv
+**/venv
+**/coverage
+**/dist
+**/.turbo
+**/tmp
+**/*.log
+
+apps/backend/.medusa
+apps/backend/.env
+apps/backend/.env.*
+!apps/backend/.env.template
+
