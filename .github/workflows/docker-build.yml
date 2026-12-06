@@ -37,8 +37,8 @@ jobs:
                   NEXT_PUBLIC_MEDUSA_BACKEND_URL=${{ secrets.NEXT_PUBLIC_MEDUSA_BACKEND_URL }}
                   NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=${{ secrets.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY }}
                 tags: |
-                   ${{ secrets.DOCKERHUB_USERNAME }}/medusa-storefront:latest
-                   ${{ secrets.DOCKERHUB_USERNAME }}/medusa-storefront:${{ github.sha }}
+                   ${{ secrets.DOCKERHUB_USERNAME }}/medusa-backend:latest
+                   ${{ secrets.DOCKERHUB_USERNAME }}/medusa-backend:${{ github.sha }}
 
             - name : Build and push Medusa storefront
               uses : docker/build-push-action@v6
