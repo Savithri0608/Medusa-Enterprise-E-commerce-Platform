@@ -40,5 +40,19 @@ jobs:
                    ${{ secrets.DOCKERHUB_USERNAME }}/medusa-storefront:latest
                    ${{ secrets.DOCKERHUB_USERNAME }}/medusa-storefront:${{ github.sha }}
 
+            - name : Build and push Medusa storefront
+              uses : docker/build-push-action@v6
+              with:
+                context:
+                file: ./Dockerfile.storefront
+                push: true
+                build-args: |
+                   NEXT_PUBLIC_MEDUSA_BACKEND_URL=${{ secrets.NEXT_PUBLIC_MEDUSA_BACKEND_URL }}
+                   NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY=${{ secrets.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY }}
+                tags: |
+                   ${{ secrets.DOCKERHUB_USERNAME }}/medusa-storefront:latest
+                   ${{ secrets.DOCKERHUB_USERNAME }}/medusa-storefront:${{ github.sha }}
+
+
 
         
